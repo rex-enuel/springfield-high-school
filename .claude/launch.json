@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "springfield-dev",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "npm", "run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "springfield-dev-url",
+      "url": "http://localhost:3008"
+    },
+    {
+      "name": "springfield-preview",
+      "url": "http://localhost:3000"
+    }
+  ]
+}

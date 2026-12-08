@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --navy: 222 84% 16%;
+    --navy-foreground: 210 40% 98%;
+    --oxblood: 356 93% 15%;
+    --oxblood-foreground: 210 40% 98%;
+    --gold: 45 93% 60%;
+    --gold-foreground: 222.2 84% 4.9%;
+    --cream: 45 33% 99%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-navy antialiased bg-cream;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-semibold;
+  }
+
+  ::selection {
+    @apply bg-gold/30 text-navy;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-header {
+    @apply text-center mb-12;
+  }
+
+  .section-label {
+    @apply inline-block text-sm font-semibold text-oxblood uppercase tracking-wider mb-3;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-navy;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-oxblood rounded-lg
+           hover:bg-oxblood-light transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-oxblood focus:ring-offset-2
+           relative overflow-hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gold-gradient opacity-0 transition-opacity duration-300;
+  }
+
+  .btn-primary:hover::before {
+    @apply opacity-100;
+  }
+
+  .btn-primary span {
+    @apply relative z-10;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-oxblood border-2 border-oxblood rounded-lg
+           hover:bg-oxblood hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-oxblood focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-navy border-2 border-navy rounded-lg
+           hover:bg-navy hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-navy focus:ring-offset-2;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-navy bg-gold rounded-lg
+           hover:bg-gold-light transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2
+           relative overflow-hidden animate-pulse-gold;
+  }
+
+  .btn-gold span {
+    @apply relative z-10;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden
+           hover:shadow-lg hover:border-gold/30 transition-all duration-300;
+  }
+
+  .card-glow {
+    @apply card relative;
+  }
+
+  .card-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-gold-gradient opacity-0 transition-opacity duration-500 -z-10 rounded-xl;
+  }
+
+  .card-glow:hover::before {
+    @apply opacity-100 blur-xl;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 text-navy bg-white border border-gray-300 rounded-lg
+           focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent
+           placeholder:text-gray-400 transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-navy mb-1;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-gray-700 hover:text-oxblood transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-gold after:transition-all hover:after:w-full;
+  }
+
+  .nav-link-active {
+    @apply text-oxblood after:w-full;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gold-gradient;
+  }
+
+  .shimmer-text {
+    @apply bg-clip-text text-transparent bg-[length:200%_auto] animate-shimmer bg-gold-gradient;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .hero-bg {
+    background: linear-gradient(135deg, #000C54 0%, #1A2A6E 30%, #4A0404 70%, #2D0202 100%);
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(244,197,66,0.4), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
